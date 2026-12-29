@@ -2,11 +2,13 @@ import { authorizeTasks, json, viewerFromCaller } from "../../../lib/auth";
 import { readBody, readId } from "../../../lib/http";
 import {
   archiveDone,
+  archiveTasks,
   createTask,
   deleteTask,
   listCategories,
   listTasks,
   parseTaskInput,
+  restoreTasks,
   updateTask,
 } from "../../../lib/store";
 import type { TaskInput } from "../../../lib/types";
@@ -40,6 +42,14 @@ export async function PATCH(request: Request) {
   if (body && typeof body === "object" && (body as { archiveDone?: unknown }).archiveDone === true) {
     const archived = await archiveDone(caller.scope);
     return json({ archived });
+  }
+  if (body && typeof body === "object" && Array.isArray((body as { archive?: unknown }).archive)) {
+    const ids = (body as { archive: unknown[] }).archive.filter((id): id is string => typeof id === "string");
+    return json({ archived: await archiveTasks(caller.scope, ids) });
+  }
+  if (body && typeof body === "object" && Array.isArray((body as { restore?: unknown }).restore)) {
+    const ids = (body as { restore: unknown[] }).restore.filter((id): id is string => typeof id === "string");
+    return json({ restored: await restoreTasks(caller.scope, ids) });
   }
   const id = readId(body, new URL(request.url));
   if (!id) return json({ error: "Task id is required." }, 400);

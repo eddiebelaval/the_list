@@ -38,6 +38,9 @@ export type TaskStep = {
   id: string;
   text: string;
   done: boolean;
+  owner?: string;
+  botPrompt?: string;
+  cleared?: boolean;
 };
 
 export type Task = {
@@ -154,4 +157,5 @@ export type TaskInput = {
   prep: string;
   delegatedTo: string;
   steps: TaskStep[];
+  enrichment?: Record<string, unknown>;
 };

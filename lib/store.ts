@@ -166,17 +166,21 @@ function cleanDate(value: unknown): string | null {
 
 function cleanSteps(value: unknown): TaskStep[] | null {
   if (value == null) return [];
-  if (!Array.isArray(value) || value.length > 40) return null;
+  if (!Array.isArray(value) || value.length > 80) return null;
   const steps: TaskStep[] = [];
   for (const entry of value) {
     if (!entry || typeof entry !== "object") return null;
     const step = entry as Record<string, unknown>;
-    const text = cleanText(step.text, 200);
+    const text = cleanText(step.text, 400);
     if (!text) return null;
+    const owner = step.owner === "bot-done" || step.owner === "bot-can-help" || step.owner === "you" ? step.owner : undefined;
     steps.push({
-      id: typeof step.id === "string" && step.id ? step.id.slice(0, 80) : randomUUID(),
+      id: typeof step.id === "string" && step.id ? step.id.slice(0, 240) : randomUUID(),
       text,
       done: Boolean(step.done),
+      owner,
+      botPrompt: typeof step.botPrompt === "string" ? step.botPrompt.slice(0, 400) : undefined,
+      cleared: Boolean(step.cleared),
     });
   }
   return steps;
@@ -264,6 +268,12 @@ export function parseTaskInput(body: unknown, partial: boolean): Partial<TaskInp
     const steps = cleanSteps(input.steps ?? []);
     if (!steps) return { error: "Steps are invalid." };
     next.steps = steps;
+  }
+  if ("enrichment" in input) {
+    if (!input.enrichment || typeof input.enrichment !== "object" || Array.isArray(input.enrichment)) {
+      return { error: "Enrichment must be an object." };
+    }
+    next.enrichment = input.enrichment as Record<string, unknown>;
   }
   return next;
 }
@@ -365,6 +375,7 @@ export async function updateTask(
     prep: patch.prep ?? current.prep,
     delegatedTo: patch.delegatedTo ?? current.delegatedTo,
     steps: patch.steps ?? current.steps,
+    enrichment: patch.enrichment ?? current.enrichment,
   };
   await rememberCategory(scope, next.category);
   const becameDone = current.status !== "Done" && next.status === "Done";
@@ -373,7 +384,7 @@ export async function updateTask(
     `update tasks set
         title = $3, notes = $4, link = $5, horizon = $6, owner = $7, category = $8, status = $9,
         space = $10, due_date = $11, due_label = $12, priority = $13, top_focus = $14,
-        next_move = $15, prep = $16, delegated_to = $17, steps = $18::jsonb,
+        next_move = $15, prep = $16, delegated_to = $17, steps = $18::jsonb, enrichment = $22::jsonb,
         updated_at = now(),
         completed_at = case when $19 then now() when $20 then null else completed_at end,
         completed_by = case when $19 then $21 when $20 then '' else completed_by end
@@ -401,6 +412,7 @@ export async function updateTask(
       becameDone,
       leftDone,
       actor,
+      JSON.stringify(next.enrichment ?? {}),
     ],
   );
   return rows[0] ? toTask(rows[0]) : { error: "Task not found.", status: 404 };
@@ -413,6 +425,30 @@ export async function deleteTask(scope: BoardScope, id: string): Promise<boolean
     [scope, id],
   );
   return rows.length > 0;
+}
+
+export async function archiveTasks(scope: BoardScope, ids: string[]): Promise<string[]> {
+  await readyScope(scope);
+  if (ids.length === 0 || ids.length > 200) return [];
+  const rows = await sql<{ id: string }>(
+    `update tasks set archived_at = now(), updated_at = now()
+      where scope = $1 and id = any($2::text[]) and archived_at is null
+      returning id`,
+    [scope, ids],
+  );
+  return rows.map((row) => row.id);
+}
+
+export async function restoreTasks(scope: BoardScope, ids: string[]): Promise<number> {
+  await readyScope(scope);
+  if (ids.length === 0 || ids.length > 200) return 0;
+  const rows = await sql<{ id: string }>(
+    `update tasks set archived_at = null, updated_at = now()
+      where scope = $1 and id = any($2::text[])
+      returning id`,
+    [scope, ids],
+  );
+  return rows.length;
 }
 
 export async function archiveDone(scope: BoardScope): Promise<number> {
@@ -617,7 +653,7 @@ export async function createCollectionItem(
 export async function updateCollectionItem(
   scope: BoardScope,
   id: string,
-  patch: { title?: string; tag?: string; notes?: string; status?: "Open" | "Visited" },
+  patch: { title?: string; tag?: string; notes?: string; status?: "Open" | "Visited"; enrichment?: Record<string, unknown> },
 ): Promise<CollectionItem | null> {
   await readyScope(scope);
   const currentRows = await sql<Parameters<typeof toCollectionItem>[0]>(
@@ -632,7 +668,7 @@ export async function updateCollectionItem(
   const status = patch.status ?? current.status;
   if (status !== "Open" && status !== "Visited") return null;
   const rows = await sql<Parameters<typeof toCollectionItem>[0]>(
-    `update collection_items set title = $3, tag = $4, notes = $5, status = $6, updated_at = now()
+    `update collection_items set title = $3, tag = $4, notes = $5, status = $6, enrichment = $7::jsonb, updated_at = now()
       where scope = $1 and id = $2
       returning id, collection_id, title, added_by, tag, status, notes, places, enrichment, cross_listed_from, created_at, updated_at`,
     [
@@ -642,6 +678,7 @@ export async function updateCollectionItem(
       patch.tag == null ? current.tag : (cleanText(patch.tag, 40) ?? ""),
       patch.notes == null ? current.notes : (cleanText(patch.notes, TEXT_MAX) ?? ""),
       status,
+      JSON.stringify(patch.enrichment ?? asJson(current.enrichment, {})),
     ],
   );
   return rows[0] ? toCollectionItem(rows[0]) : null;

@@ -39,12 +39,15 @@ export async function PATCH(request: Request) {
   if (body == null || typeof body !== "object") return json({ error: "Expected JSON." }, 400);
   const id = readId(body, new URL(request.url));
   if (!id) return json({ error: "Item id is required." }, 400);
-  const input = body as { title?: unknown; tag?: unknown; notes?: unknown; status?: unknown };
+  const input = body as { title?: unknown; tag?: unknown; notes?: unknown; status?: unknown; enrichment?: unknown };
   const updated = await updateCollectionItem(caller.scope, id, {
     title: typeof input.title === "string" ? input.title : undefined,
     tag: typeof input.tag === "string" ? input.tag : undefined,
     notes: typeof input.notes === "string" ? input.notes : undefined,
     status: input.status === "Visited" || input.status === "Open" ? input.status : undefined,
+    enrichment: input.enrichment && typeof input.enrichment === "object" && !Array.isArray(input.enrichment)
+      ? (input.enrichment as Record<string, unknown>)
+      : undefined,
   });
   if (!updated) return json({ error: "Item not found." }, 404);
   return json({ item: updated });

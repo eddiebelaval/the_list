@@ -1,9 +1,31 @@
+import richJson from "../data/rich-details.json";
 import seedJson from "../data/the-list-seed.json";
 import { sql } from "./db";
 import type { BoardScope } from "./types";
 
 const SEED_KEY = "seed_version";
-const SEED_VERSION = "the_list_e2_v2";
+const SEED_VERSION = "the_list_e2_v4";
+
+type RichFile = {
+  TASK_ACTIONS: Record<string, unknown[]>;
+  TASK_FACTS: Record<string, unknown[]>;
+  TASK_STEPS: Record<string, Array<{ text: string; owner: string; botPrompt?: string }>>;
+  TASK_HELP: Record<string, string>;
+  READINESS: Record<string, string>;
+};
+
+const CALENDAR_SEED = [
+  { id: "event-duns", title: "Deadline · DUNS & Nav check (Eddie)", startsAt: "2026-12-29T13:00:00-05:00", endsAt: "2026-12-29T13:45:00-05:00", taskId: "item-003" },
+  { id: "event-progressive", title: "Progressive auto payment ($139.16)", startsAt: "2026-12-30T09:00:00-05:00", endsAt: "2026-12-30T09:30:00-05:00", taskId: "" },
+  { id: "event-banks", title: "Deadline · Business bank accounts (Eddie)", startsAt: "2026-12-30T10:30:00-05:00", endsAt: "2026-12-30T11:30:00-05:00", taskId: "item-012" },
+  { id: "event-money-0101", title: "id8Labs · weekly money check-in", startsAt: "2027-01-01T15:00:00-05:00", endsAt: "2027-01-01T15:15:00-05:00", taskId: "" },
+  { id: "event-cybertruck", title: "Deadline · Cybertruck test drive (Eddie)", startsAt: "2027-01-02T11:30:00-05:00", endsAt: "2027-01-02T12:30:00-05:00", taskId: "item-011" },
+  { id: "event-money-0108", title: "id8Labs · weekly money check-in", startsAt: "2027-01-08T15:00:00-05:00", endsAt: "2027-01-08T15:15:00-05:00", taskId: "" },
+  { id: "event-usbank", title: "Deadline · U.S. Bank $400 bonus promo ends", startsAt: "2027-01-13T09:00:00-05:00", endsAt: "2027-01-13T09:30:00-05:00", taskId: "item-012" },
+  { id: "event-money-0115", title: "id8Labs · weekly money check-in", startsAt: "2027-01-15T15:00:00-05:00", endsAt: "2027-01-15T15:15:00-05:00", taskId: "" },
+  { id: "event-money-0122", title: "id8Labs · weekly money check-in", startsAt: "2027-01-22T15:00:00-05:00", endsAt: "2027-01-22T15:15:00-05:00", taskId: "" },
+  { id: "event-money-0129", title: "id8Labs · weekly money check-in", startsAt: "2027-01-29T15:00:00-05:00", endsAt: "2027-01-29T15:15:00-05:00", taskId: "" },
+];
 
 type SeedPlace = {
   name?: string;
@@ -70,6 +92,10 @@ export async function ensureSeed(scope: BoardScope): Promise<void> {
 
   const seed = seedJson as SeedFile;
   const prefix = scope === "preview" ? "preview:" : "";
+  if (existing[0]?.value === "the_list_e2_v2" || existing[0]?.value === "the_list_e2_v3") {
+    await backfillRich(scope, prefix);
+    return;
+  }
 
   for (const item of seed.items) {
     const owner = item.owner === "Eddie" || item.owner === "Estefany" || item.owner === "Both" ? item.owner : "Both";
@@ -166,6 +192,59 @@ export async function ensureSeed(scope: BoardScope): Promise<void> {
       `${prefix}item-002`,
     ],
   );
+
+  await backfillRich(scope, prefix);
+}
+
+async function backfillRich(scope: BoardScope, prefix: string): Promise<void> {
+  const rich = richJson as RichFile;
+  const ids = new Set([
+    ...Object.keys(rich.TASK_ACTIONS),
+    ...Object.keys(rich.TASK_FACTS),
+    ...Object.keys(rich.TASK_STEPS),
+    ...Object.keys(rich.TASK_HELP),
+    ...Object.keys(rich.READINESS),
+  ]);
+  for (const bare of ids) {
+    const id = `${prefix}${bare}`;
+    const rows = await sql<{ enrichment: Record<string, unknown> | string; steps: unknown }>(
+      "select enrichment, steps from tasks where scope = $1 and id = $2",
+      [scope, id],
+    );
+    const row = rows[0];
+    if (!row) continue;
+    const enrichment = typeof row.enrichment === "string" ? JSON.parse(row.enrichment) as Record<string, unknown> : { ...(row.enrichment ?? {}) };
+    if (!Array.isArray(enrichment.actions) && rich.TASK_ACTIONS[bare]) enrichment.actions = rich.TASK_ACTIONS[bare];
+    const factsAreStructured = Array.isArray(enrichment.facts) && enrichment.facts.every((fact) => fact && typeof fact === "object" && "label" in (fact as object));
+    if (!factsAreStructured && rich.TASK_FACTS[bare]) enrichment.facts = rich.TASK_FACTS[bare];
+    if (typeof enrichment.help !== "string" && rich.TASK_HELP[bare]) enrichment.help = rich.TASK_HELP[bare];
+    if (typeof enrichment.readiness !== "string" && rich.READINESS[bare]) enrichment.readiness = rich.READINESS[bare];
+    const steps = typeof row.steps === "string" ? JSON.parse(row.steps) as unknown[] : row.steps;
+    const empty = !Array.isArray(steps) || steps.length === 0;
+    const nextSteps = empty
+      ? (rich.TASK_STEPS[bare] ?? []).map((step, index) => ({
+          id: `${bare}-step-${index}`,
+          text: step.text,
+          done: step.owner === "bot-done",
+          owner: step.owner,
+          botPrompt: step.botPrompt ?? "",
+          cleared: false,
+        }))
+      : steps;
+    await sql(
+      "update tasks set enrichment = $3::jsonb, steps = $4::jsonb where scope = $1 and id = $2",
+      [scope, id, JSON.stringify(enrichment), JSON.stringify(nextSteps)],
+    );
+  }
+
+  for (const event of CALENDAR_SEED) {
+    await sql(
+      `insert into calendar_events (id, scope, title, starts_at, ends_at, all_day, notes, task_id)
+       values ($1, $2, $3, $4, $5, false, '', $6)
+       on conflict (id) do nothing`,
+      [`${prefix}${event.id}`, scope, event.title, event.startsAt, event.endsAt, event.taskId ? `${prefix}${event.taskId}` : ""],
+    );
+  }
 
   await sql(
     `insert into app_meta (scope, key, value)
