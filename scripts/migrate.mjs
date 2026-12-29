@@ -32,6 +32,9 @@ try {
       throw error;
     }
   }
+  const { ensureSeedPg } = await import("./seed.mjs");
+  await ensureSeedPg(client);
+  console.log("migrate: seed checked");
 } finally {
   await client.end();
 }

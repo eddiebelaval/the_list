@@ -1,0 +1,920 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-29T12:00:00-05:00",
+  "page": {
+    "canvasId": "31a7e9df-88de-4536-a343-71261b34ac9a",
+    "url": "https://cursor.com/canvas/store-f62474a9-de0e-4c2f-b6aa-643ff4d780df/31a7e9df-88de-4536-a343-71261b34ac9a"
+  },
+  "spaces": [
+    "Us",
+    "Eddie",
+    "Estefany"
+  ],
+  "horizons": [
+    "Day",
+    "Week",
+    "Month",
+    "Year"
+  ],
+  "statuses": [
+    "Open",
+    "In Progress",
+    "Waiting",
+    "Done"
+  ],
+  "dailyTopCapPerPerson": 5,
+  "specialistRouting": {
+    "homeAndAuto": "Handyman",
+    "billsAndDueDates": "Bill",
+    "stopScrolling": "Stop Scrolling",
+    "llcAndBookkeeping": "Studio Ops Desk",
+    "houseSearch": "House Hunter"
+  },
+  "categories": {
+    "businesses": [
+      "Stop Scrolling",
+      "BelaCruz",
+      "Resonance 88",
+      "The Astrologers Ephemeris",
+      "Id8Labs",
+      "Wealth Codes"
+    ],
+    "life": [
+      "Home",
+      "Money/Bills",
+      "Errands",
+      "Health",
+      "Personal/Us"
+    ]
+  },
+  "items": [
+    {
+      "id": "item-001",
+      "title": "Keystone: Shah FaceTime follow-up",
+      "owner": "Eddie",
+      "space": "Eddie",
+      "horizon": "Day",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Due Tue Dec 29",
+      "category": "Id8Labs",
+      "status": "Open",
+      "topFocus": true,
+      "nextMove": "Confirm whether the Mon Dec 28 FaceTime happened; if not, reschedule with Jose.",
+      "prep": "Prep ready: lock Datatech workflow choice (#60 order entry vs #57\u201359 RFQ/quote assembly), align on baseline metric, and hold commercial pricing until settled with Jose.",
+      "enrichment": {
+        "facts": [
+          "Datatech workflow: #60 order entry vs #57\u201359 RFQ/quote assembly",
+          "Align on baseline metric",
+          "Hold commercial pricing until settled with Jose"
+        ]
+      },
+      "priority": "P1",
+      "notes": "The call was originally scheduled for Mon Dec 28, 11:00\u201311:30 AM ET."
+    },
+    {
+      "id": "item-002",
+      "title": "Toyota service: RAV4 oil change & tires",
+      "owner": "Both",
+      "space": "Us",
+      "horizon": "Week",
+      "category": "Errands",
+      "status": "In Progress",
+      "topFocus": false,
+      "delegatedTo": "Handyman (ready to hand off once tire size confirmed)",
+      "nextMove": "The RAV4 is at the shop today, Dec 29. Pick it up once the service is finished.",
+      "prep": "VIN on file: 2T3BFREV7HW638849 (gray 4-cyl gas). Ready to pull 3 Miami (680 NE 64th St) quotes and log with Handyman once confirmed.",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Tue Dec 29 \u00b7 10:00 AM\u201312:00 PM ET",
+      "enrichment": {
+        "facts": [
+          "2017 Toyota RAV4",
+          "VIN 2T3BFREV7HW638849",
+          "MS plate 6LFA485",
+          "Progressive $139.16 Dec 30",
+          "Miami 680 NE 64th St"
+        ]
+      },
+      "priority": "P2",
+      "notes": "Eddie confirmed the RAV4 is at the shop today, Dec 29, 2026."
+    },
+    {
+      "id": "item-003",
+      "title": "DUNS number and Nav account",
+      "owner": "Eddie",
+      "space": "Eddie",
+      "horizon": "Week",
+      "category": "Id8Labs",
+      "status": "Open",
+      "topFocus": false,
+      "delegatedTo": "Studio Ops Desk (for LLC tracking)",
+      "nextMove": "Check Nav for an existing DUNS; if missing, submit the free 5-min request at dnb.com/en-us/smb/duns/get-a-duns.html (skip the $229 rush upsell).",
+      "prep": "Nav is already active (Nov 2026). Free D&B request takes up to 30 business days; have legal LLC name, FL address, founding year (2026), and phone handy.",
+      "dueDate": "2026-12-29",
+      "enrichment": {
+        "links": {
+          "nav": "https://www.nav.com",
+          "duns": "https://www.dnb.com/en-us/smb/duns/get-a-duns.html"
+        },
+        "facts": [
+          "LLC formed Jan 21, 2026",
+          "Skip $229 rush",
+          "Up to 30 biz days"
+        ]
+      },
+      "priority": "P1"
+    },
+    {
+      "id": "item-004",
+      "title": "Florida LLC",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Day",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Due Tue Dec 29",
+      "category": "Work/Projects",
+      "priority": "P1",
+      "status": "Open",
+      "topFocus": true,
+      "nextMove": "Confirm which business bucket this is for, pick the LLC name + registered agent, and file Articles of Organization at dos.fl.gov/sunbiz ($125).",
+      "prep": "Sunbiz checklist: (1) check name availability on Sunbiz, (2) principal + mailing address, (3) FL registered agent name/address, (4) manager/member names.",
+      "enrichment": {
+        "links": {
+          "sunbiz": "https://dos.fl.gov/sunbiz/start-business/efile/fl-llc/"
+        },
+        "fee": "$125"
+      }
+    },
+    {
+      "id": "item-005",
+      "title": "Get a new EIN",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Day",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Due Tue Dec 29",
+      "category": "Work/Projects",
+      "priority": "P1",
+      "status": "Open",
+      "topFocus": true,
+      "nextMove": "Apply free online at irs.gov immediately after the FL LLC is filed (Mon\u2013Fri 7 AM\u201310 PM ET, ~10 min, instant EIN PDF).",
+      "prep": "Requires approved legal LLC name, responsible party SSN/ITIN, and FL business address. Never pay a third-party EIN filing fee.",
+      "enrichment": {
+        "links": {
+          "irsEin": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number"
+        },
+        "fee": "$0 Free",
+        "hours": "Mon\u2013Fri 7 AM\u201310 PM ET"
+      }
+    },
+    {
+      "id": "item-006",
+      "title": "Personal payments",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Day",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Due Tue Dec 29",
+      "category": "Money/Bills",
+      "priority": "P1",
+      "status": "Open",
+      "topFocus": true,
+      "nextMove": "Review and clear tomorrow morning's personal bills/payments.",
+      "prep": "Drop the specific bills here anytime if you want them tracked with due dates."
+    },
+    {
+      "id": "item-007",
+      "title": "Free text / PO box (confirm wording)",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Day",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Due Tue Dec 29",
+      "category": "Errands",
+      "priority": "P2",
+      "status": "Open",
+      "topFocus": true,
+      "nextMove": "Confirm exact wording from voice call ('free text, peel box' -> PO box?), then check nearest USPS PO Box sizes and rates.",
+      "prep": "Ready to look up nearest USPS locations, available box sizes, and 6/12-month pricing once confirmed.",
+      "enrichment": {
+        "links": {
+          "uspsPoBoxes": "https://www.usps.com/manage/po-boxes.htm"
+        }
+      }
+    },
+    {
+      "id": "item-008",
+      "title": "Set up the business",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Week",
+      "dueDate": "2026-12-31",
+      "dueLabel": "Target Thu Dec 31",
+      "category": "Work/Projects",
+      "priority": "P2",
+      "status": "Open",
+      "topFocus": false,
+      "nextMove": "Once FL LLC + EIN are ready, open business checking account and set up payment/bookkeeping stack.",
+      "prep": "Follows directly after Florida LLC + EIN; confirm which of the 6 business buckets it belongs to."
+    },
+    {
+      "id": "item-009",
+      "title": "Housekeeping",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Week",
+      "dueDate": "2026-12-31",
+      "dueLabel": "Target Thu Dec 31",
+      "category": "Home",
+      "priority": "P3",
+      "status": "Open",
+      "topFocus": false,
+      "nextMove": "Decide whether to schedule a cleaner or run a quick priority room reset by Thu Dec 31.",
+      "prep": "Can look up local Miami cleaners or draft a quick reset checklist on request."
+    },
+    {
+      "id": "item-010",
+      "title": "Hair appointment",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Week",
+      "dueDate": "2026-12-31",
+      "dueLabel": "Target Thu Dec 31",
+      "category": "Personal/Us",
+      "priority": "P3",
+      "status": "Open",
+      "topFocus": false,
+      "nextMove": "Pick target day/time window and stylist or salon to book.",
+      "prep": "Share the salon name or preferred window and I can check hours or draft the booking text."
+    },
+    {
+      "id": "item-011",
+      "title": "Test drive a Cybertruck",
+      "owner": "Eddie",
+      "space": "Eddie",
+      "horizon": "Week",
+      "category": "Personal/Us",
+      "status": "Open",
+      "topFocus": false,
+      "nextMove": "Book a 30-min Cybertruck demo drive at Tesla Miami Design District (4039 NE 1st Ave, ~10 min away; Mon\u2013Sat 11 AM\u20138 PM, Sun 12\u20136 PM, 305-459-8658).",
+      "prep": "Backups: Coral Gables (3851 Bird Rd, 786-804-6926) & Aventura Mall (19565 Biscayne Blvd, 305-914-3072). Bring driver's license (21+), arrive 10 min early; overnight drives sometimes available.",
+      "dueDate": "2027-01-02",
+      "enrichment": {
+        "links": {
+          "demoDrive": "https://www.tesla.com/drive"
+        },
+        "phone": "(305) 459-8658",
+        "tel": "tel:+13054598658",
+        "address": "4039 NE 1st Ave, Miami, FL 33137",
+        "hours": "Mon\u2013Sat 11 AM\u20138 PM, Sun 12\u20136 PM",
+        "backups": [
+          {
+            "name": "Coral Gables",
+            "address": "3851 Bird Rd",
+            "phone": "(786) 804-6926"
+          },
+          {
+            "name": "Aventura",
+            "address": "19565 Biscayne Blvd",
+            "phone": "(305) 914-3072"
+          }
+        ]
+      },
+      "priority": "P3"
+    },
+    {
+      "id": "item-012",
+      "title": "Speak to banks and open more business accounts",
+      "owner": "Eddie",
+      "space": "Eddie",
+      "horizon": "Week",
+      "category": "Id8Labs",
+      "status": "Open",
+      "topFocus": false,
+      "delegatedTo": "Studio Ops Desk / Cashflow+ (ready to loop in)",
+      "nextMove": "Pick 1 branch bank w/ Zelle (Chase $15/mo waived at $2K, Wells Fargo $15/mo waived at $2K, or BoA $16/mo waived at $5K) + 1 free multi-account hub (Relay: 20 free sub-accts, or Mercury: $0/free wires).",
+      "prep": "U.S. Bank Business Essentials also has $0/mo + $400 bonus thru Jan 13, 2027 ($5K for 60 days). Bring FL LLC Articles, EIN letter (CP 575), Operating Agreement, and ID.",
+      "dueDate": "2026-12-30",
+      "enrichment": {
+        "links": {
+          "chase": "https://www.chase.com/business/banking/checking/business-complete-banking",
+          "wellsFargo": "https://www.wellsfargo.com/biz/checking/initiate/",
+          "relay": "https://relayfi.com",
+          "mercury": "https://mercury.com",
+          "usBank": "https://www.usbank.com/business-banking/banking-products/business-bank-accounts/business-checking-account/business-essentials.html"
+        },
+        "facts": [
+          "U.S. Bank Business Essentials $400 bonus thru Jan 13, 2027"
+        ],
+        "docs": [
+          "FL LLC Articles",
+          "EIN CP 575",
+          "Operating Agreement",
+          "ID"
+        ]
+      },
+      "priority": "P2"
+    },
+    {
+      "id": "item-013",
+      "title": "Publix run: milk, eggs, eggnog, butter, red saz\u00f3n",
+      "owner": "Eddie",
+      "space": "Eddie",
+      "horizon": "Day",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Due Tue Dec 29",
+      "category": "Errands",
+      "status": "Done",
+      "priority": "P2",
+      "topFocus": true,
+      "nextMove": "Stop by Publix and pick up milk, eggs, eggnog, butter, and red saz\u00f3n.",
+      "prep": "All 5 items are in your Store List under Grocery with checkboxes ready for the aisle.",
+      "enrichment": {
+        "facts": [
+          "Store: Publix",
+          "Items: Milk, eggs, eggnog, butter, red saz\u00f3n"
+        ]
+      }
+    },
+    {
+      "id": "item-014",
+      "title": "Set up Calendly client booking (45 min, Tue\u2013Thu 11 AM\u20133 PM ET)",
+      "owner": "Estefany",
+      "space": "Estefany",
+      "horizon": "Week",
+      "dueDate": "2026-12-30",
+      "dueLabel": "Due Wed Dec 30",
+      "category": "Work/Projects",
+      "priority": "P1",
+      "status": "In Progress",
+      "topFocus": true,
+      "nextMove": "Connect or sign in to Calendly, create the 45-min Client Call event type (Tue\u2013Thu 11:00 AM\u20133:00 PM ET, 15-min buffer, 24-hr notice), and grab the booking link.",
+      "prep": "Tool: Calendly | Duration: 45 min | Window: Tue\u2013Thu 11:00 AM\u20133:00 PM ET | Buffer: 15 min after | Notice: 24 hrs | Intake: Name, Email, Phone, What do you want to cover on this call?"
+    },
+    {
+      "id": "item-015",
+      "title": "Meeting with Jose: 2027 roadmap",
+      "owner": "Eddie",
+      "space": "Eddie",
+      "horizon": "Day",
+      "dueDate": "2026-12-29",
+      "dueLabel": "Due Tue Dec 29",
+      "category": "Id8Labs",
+      "status": "Open",
+      "priority": "P1",
+      "topFocus": true,
+      "nextMove": "Meet Jose on Tue Dec 29 to go over the 2027 roadmap. No time or place is on your calendar, so confirm the time and how you're meeting (in person, call, or link).",
+      "prep": "Calendar check (Mon Dec 28): no Jose or 2027 roadmap event; the only event today is Keystone: Shah FaceTime, 11:00\u201311:30 AM ET. Gmail check: no email about a 2027 roadmap with Jose, so no agenda points were found. Related context on the board: the Shah/Keystone prep says hold commercial pricing until settled with Jose. Tell me the meeting time or anything Jose sent and I'll add it.",
+      "enrichment": {
+        "facts": [
+          "Not on Google Calendar for Mon Dec 28",
+          "No 2027 roadmap email from Jose found in Gmail",
+          "Only calendar event today: Keystone Shah FaceTime 11:00\u201311:30 AM ET"
+        ]
+      }
+    },
+    {
+      "id": "item-016",
+      "title": "House hunting: follow up on 3 rental viewings",
+      "owner": "Both",
+      "space": "Us",
+      "horizon": "Week",
+      "dueDate": "2027-01-03",
+      "dueLabel": "Target Sun Jan 3 \u00b7 no deadline set",
+      "category": "Home",
+      "status": "Waiting",
+      "priority": "P2",
+      "topFocus": false,
+      "delegatedTo": "E2 Relator (running the rental search)",
+      "nextMove": "Wait for callbacks/emails on 2431 Hollywood, 1287 Lauderhill, and 1212 Deerfield Beach; call if no reply by Tue Dec 29 noon.",
+      "prep": "As of Mon Dec 28, 2026. Criteria from E2 Relator: pet-friendly single-family rental, $2,800/mo max, garage, private fenced yard. #1 2431 N 59th Terrace, Hollywood, FL 33021, $2,199/mo, 3bd/2ba, water included, all dog sizes OK. Rent.com viewing inquiry sent Dec 28, and TurboTenant pre-screener submitted Dec 28 (full-time, $125k/yr, credit 600-649, flexible Jan/Feb 2027, 2 people, Maddie under 30 lb, no smoking, in-person showing). Waiting on Chayeshka Rodriguez, 772-607-8806. Listing: https://www.rent.com/r/2431-n-59th-terrace-hollywood-fl-41882396. #2 1287 NW 31st Way, Lauderhill, FL 33311, $2,500/mo, 2bd/1ba, 1,377 sq ft, electric and water included, strict 1 pet under 30 lb. Coldwell Banker in-person showing request sent Dec 28 for Tue Dec 29 or Wed Dec 30 afternoon. Waiting on Iconic Realty / Toniqua Ballinger Bien-Aime, 954-228-8311. Listing: https://www.coldwellbankerhomes.com/fl/lauderhill/1287-nw-31st-way/pid_75179900/. #3 1212 SW 46th Terrace, Deerfield Beach, FL 33442, replaces off-market 1270 SW 7th Ave. Progress Residential, 3bd/2ba, 1,406 sq ft, gated community, 1-car garage, fenced yard, pet-friendly. $2,719.98/mo required total ($2,690 base + $19.99 Smart Home + $9.99 utility service; pet fees and usage utilities separate). Coming Soon, lease start after Jan 11, 2027; currently occupied, no tour scheduler yet. Free Find Out More inquiry submitted Dec 28; Progress thank-you page confirmed the request was received. Asked for earliest viewing date, Feb 1 move-in, pet fees, and HOA application requirements and fees. Phone (833) 774-7377 / (754) 334-0175. Listing: https://rentprogress.com/property-details/1212-sw-46th-ter/deerfield-beach/fl/33442/71630. Off-market: 1270 SW 7th Ave, Deerfield Beach, FL 33441 is unavailable on Invitation Homes, so no viewing was requested. Backup: 10454 SW 210th Terrace, Cutler Bay, FL 33189, $2,800/mo, 2bd/2ba, 2-car garage, fenced yard, Daylin Gomez Fernandez 305-244-8028. Scam warning: 22776 SW 92nd Pl, Cutler Bay, $1,850/mo, not on MLS, out-of-state 213 number; treat as likely scam unless verified in person. Shortlist page: https://cursor.com/canvas/store-f62474a9-de0e-4c2f-b6aa-643ff4d780df/3a22008f-584a-410a-ba37-104dad1ff9b6.",
+      "enrichment": {
+        "links": {
+          "shortlist": "https://cursor.com/canvas/store-f62474a9-de0e-4c2f-b6aa-643ff4d780df/3a22008f-584a-410a-ba37-104dad1ff9b6",
+          "hollywood": "https://www.rent.com/r/2431-n-59th-terrace-hollywood-fl-41882396",
+          "lauderhill": "https://www.coldwellbankerhomes.com/fl/lauderhill/1287-nw-31st-way/pid_75179900/",
+          "deerfield": "https://rentprogress.com/property-details/1212-sw-46th-ter/deerfield-beach/fl/33442/71630",
+          "deerfieldOffMarket": "https://www.invitationhomes.com/houses-for-rent/1270-sw-7th-ave-33441-4872",
+          "cutlerBay": "https://www.coldwellbankerhomes.com/fl/cutler-bay/10454-sw-210th-terrace/pid_75064858/"
+        },
+        "facts": [
+          "Pet-friendly single-family rental, $2,800/mo max, garage, fenced yard",
+          "#1 2431 N 59th Ter, Hollywood \u00b7 $2,199/mo \u00b7 viewing inquiry + pre-screener sent Dec 28 \u00b7 waiting on Chayeshka Rodriguez 772-607-8806",
+          "#2 1287 NW 31st Way, Lauderhill \u00b7 $2,500/mo \u00b7 in-person showing request sent Dec 28 \u00b7 waiting on Iconic Realty 954-228-8311",
+          "#3 1212 SW 46th Ter, Deerfield Beach \u00b7 $2,719.98/mo \u00b7 Coming Soon, lease after Jan 11, 2027 \u00b7 Find Out More inquiry sent Dec 28 \u00b7 (833) 774-7377",
+          "1270 SW 7th Ave, Deerfield Beach \u00b7 off-market / unavailable \u00b7 replaced by 1212",
+          "Cutler Bay backup 10454 SW 210th Ter \u00b7 $2,800/mo \u00b7 305-244-8028",
+          "Scam warning: 22776 SW 92nd Pl, Cutler Bay \u00b7 likely scam unless verified in person",
+          "Status as of Mon Dec 28, 2026 \u00b7 waiting on landlord and leasing replies"
+        ]
+      }
+    },
+    {
+      "id": "item-017",
+      "title": "RAV4: Shop & buy 4 new tires",
+      "owner": "Both",
+      "space": "Us",
+      "horizon": "Week",
+      "dueDate": "2026-12-31",
+      "dueLabel": "Target Thu Dec 31 \u00b7 BJ's tire deals end Dec 31",
+      "category": "Errands",
+      "status": "Open",
+      "priority": "P1",
+      "topFocus": false,
+      "nextMove": "Check the tire size on the driver's door-jamb sticker and current sidewalls; if it matches 225/65R17, ask Sam's Club Doral (305-463-9384) for an out-the-door quote on 4 Michelin Defender2 and compare with BJ's Cooper Endeavor Plus before BJ's deals end Thu Dec 31.",
+      "prep": "Prices checked Tue Dec 29, 2026; totals below are for 4 tires plus installation, before sales tax and any separate disposal/state fees. VIN decodes to a 2017 Toyota RAV4 LE AWD on 17-inch wheels; factory size is 225/65R17 (102H). Verify the door sticker or sidewall before ordering. Budget: Walmart Douglas Touring A/S $86.48 each, $417.92 with $72 installation. Value: BJ's Cooper Endeavor Plus $543.37 installed (35% off + free installation through Dec 31; quote shown for a Connecticut club, confirm locally); Costco BFGoodrich Advantage Control $587.96 including installation, but online showed temporarily out of stock at North Miami. Sam's Club: BFGoodrich Advantage Control $161.99 each, $727.96 installed ($647.96 if Plus free installation applies); Michelin Defender2 $205.99 each, $823.96 after the $80 four-tire savings ($743.96 with Plus free installation). Costco Michelin Defender2 $743.96 including installation, but temporarily out of stock online at both Miami clubs checked. Discount Tire Michelin Defender 2 $195 each; Discount Tire promises to beat competitors' installed prices. Nothing ordered.",
+      "enrichment": {
+        "links": {
+          "samsClubMichelin": "https://www.samsclub.com/ip/13583774595",
+          "samsClubBFGoodrich": "https://www.samsclub.com/ip/13817614802",
+          "samsClubDoral": "https://www.samsclub.com/club/6217-miami-fl/tires",
+          "walmartDouglas": "https://www.walmart.com/ip/1830729615",
+          "walmartGoodyear": "https://www.walmart.com/ip/738972085",
+          "discountTire": "https://www.discounttire.com/fitmentresult/tires/size/225-65-17",
+          "tireRackMichelin": "https://www.tirerack.com/tires/tires.jsp?tireMake=Michelin&tireModel=Defender2&partnum=265HR7DEF2",
+          "costcoMichelin": "https://tires.costco.com/Product?ItemNo=1662982&lang=en-us&whs=1332",
+          "bjsCooper": "https://tires.bjs.com/tires/view/285431/cooper-endeavor-plus-225-65r17/"
+        },
+        "facts": [
+          "2017 Toyota RAV4 LE AWD \u00b7 17-inch wheels",
+          "Factory tire size 225/65R17 102H \u00b7 verify driver's door sticker or sidewall before buying",
+          "Related to Toyota service: RAV4 oil change & tires (item-002)",
+          "Want to compare Sam's Club and other sellers for the best price",
+          "Sam's Club installation $20/tire ($80 for 4); Plus members have free installation on 4 per Sam's Club tire page",
+          "Walmart installation starts at $18/tire ($72 for 4)",
+          "BJ's year-end tire deals end Thu Dec 31, 2026",
+          "No purchase or appointment made"
+        ]
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "the-well",
+      "name": "The Well",
+      "description": "Creative well-filling spots: botanical gardens, museums, galleries, architecture, and inspiring spaces.",
+      "items": [
+        {
+          "id": "well-001",
+          "title": "Botanical garden",
+          "addedBy": "Estefany",
+          "tag": "Nature",
+          "status": "Open",
+          "notes": "e.g., Fairchild Tropical Botanic Garden or Miami Beach Botanical Garden",
+          "places": [
+            {
+              "name": "Fairchild Tropical Botanic Garden",
+              "address": "10901 Old Cutler Rd, Miami, FL 33156",
+              "hours": "Daily 10 AM\u20135 PM",
+              "phone": "305-667-1651",
+              "website": "https://fairchildgarden.org/visit/",
+              "lat": 25.6785055,
+              "lng": -80.2743359,
+              "photo": "asset:fairchild.jpg"
+            },
+            {
+              "name": "Miami Beach Botanical Garden",
+              "address": "2000 Convention Center Dr, Miami Beach, FL 33139",
+              "hours": "Tue\u2013Sun 9 AM\u20135 PM, free",
+              "phone": "305-673-7256",
+              "website": "https://www.mbgarden.org/visit",
+              "lat": 25.7956657,
+              "lng": -80.1355213,
+              "photo": "asset:mbbg.jpg"
+            }
+          ]
+        },
+        {
+          "id": "well-002",
+          "title": "Zoo",
+          "addedBy": "Estefany",
+          "tag": "Nature",
+          "status": "Open",
+          "notes": "e.g., Zoo Miami",
+          "places": [
+            {
+              "name": "Zoo Miami",
+              "address": "12400 SW 152 St, Miami, FL 33177",
+              "hours": "Daily 10 AM\u20135 PM, last ticket 4 PM",
+              "phone": "305-251-0400",
+              "website": "https://www.zoomiami.org/tickets",
+              "lat": 25.6133741,
+              "lng": -80.3999195,
+              "photo": "asset:zoomiami.jpg"
+            }
+          ]
+        },
+        {
+          "id": "well-003",
+          "title": "Hackathon",
+          "addedBy": "Estefany",
+          "tag": "Creative / Tech",
+          "status": "Open",
+          "notes": "Local Miami tech/AI hackathon or build day"
+        },
+        {
+          "id": "well-004",
+          "title": "Rooftop experience",
+          "addedBy": "Estefany",
+          "tag": "Vibe / City",
+          "status": "Open",
+          "notes": "Sunset rooftop lounge or dining experience"
+        },
+        {
+          "id": "well-005",
+          "title": "Fishing",
+          "addedBy": "Estefany",
+          "tag": "Outdoors / Water",
+          "status": "Open",
+          "notes": "Pier, bay, or charter fishing"
+        },
+        {
+          "id": "well-006",
+          "title": "House hunting",
+          "addedBy": "Estefany",
+          "tag": "Inspiration",
+          "status": "Open",
+          "notes": "Open houses / neighborhood scouting"
+        },
+        {
+          "id": "well-007",
+          "title": "Rainbow hunting",
+          "addedBy": "Estefany",
+          "tag": "Adventure",
+          "status": "Open",
+          "notes": "Post-rain golden-hour chase"
+        },
+        {
+          "id": "well-008",
+          "title": "State Park",
+          "addedBy": "Estefany",
+          "tag": "Nature",
+          "status": "Open",
+          "notes": "e.g., Oleta River, Bill Baggs Cape Florida, or Everglades",
+          "places": [
+            {
+              "name": "Oleta River State Park",
+              "address": "3400 NE 163rd St, North Miami Beach, FL 33160",
+              "hours": "8 AM to sunset",
+              "phone": "786-756-2327",
+              "website": "https://www.floridastateparks.org/parks-and-trails/oleta-river-state-park",
+              "lat": 25.917654,
+              "lng": -80.1374326,
+              "photo": "asset:oleta.jpg"
+            },
+            {
+              "name": "Bill Baggs Cape Florida State Park",
+              "address": "1200 S Crandon Blvd, Key Biscayne, FL 33149",
+              "hours": "8 AM to sunset",
+              "phone": "786-582-2673",
+              "website": "https://www.floridastateparks.org/parks-and-trails/bill-baggs-cape-florida-state-park",
+              "lat": 25.6742535,
+              "lng": -80.1579624,
+              "photo": "asset:billbaggs.jpg"
+            }
+          ]
+        },
+        {
+          "id": "well-009",
+          "title": "Crystal shop / Holistic",
+          "addedBy": "Estefany",
+          "tag": "Wellness",
+          "status": "Open",
+          "notes": "Local crystal shop or holistic wellness spot"
+        },
+        {
+          "id": "well-010",
+          "title": "Japanese Garden",
+          "addedBy": "Estefany",
+          "tag": "Nature",
+          "status": "Open",
+          "notes": "e.g., Ichimura Miami-Japan Garden or Morikami Museum & Japanese Gardens",
+          "places": [
+            {
+              "name": "Morikami Museum & Japanese Gardens",
+              "address": "4000 Morikami Park Rd, Delray Beach, FL 33446",
+              "hours": "Tue\u2013Sun 10 AM\u20135 PM, closed Mondays",
+              "phone": "561-495-0233",
+              "website": "https://morikami.org/visit/",
+              "lat": 26.427788,
+              "lng": -80.1558002,
+              "photo": "asset:morikami.jpg"
+            }
+          ]
+        },
+        {
+          "id": "well-011",
+          "title": "Airbnbs",
+          "addedBy": "Estefany",
+          "tag": "Staycation / Getaway",
+          "status": "Open",
+          "notes": "Unique design stays / weekend Airbnbs"
+        },
+        {
+          "id": "well-012",
+          "title": "Bahamas",
+          "addedBy": "Estefany",
+          "tag": "Getaway",
+          "status": "Open",
+          "notes": "Quick island trip from Miami"
+        },
+        {
+          "id": "well-013",
+          "title": "Springs",
+          "addedBy": "Estefany",
+          "tag": "Nature / Water",
+          "status": "Open",
+          "notes": "Florida natural freshwater springs trip"
+        },
+        {
+          "id": "well-014",
+          "title": "Keys",
+          "addedBy": "Estefany",
+          "tag": "Getaway",
+          "status": "Open",
+          "notes": "Florida Keys road trip"
+        },
+        {
+          "id": "well-015",
+          "title": "Marina",
+          "addedBy": "Estefany",
+          "tag": "Outdoors / Water",
+          "status": "Open",
+          "notes": "Waterfront stroll, boats, or bayfront hangout"
+        },
+        {
+          "id": "well-016",
+          "title": "Butterflies",
+          "addedBy": "Estefany",
+          "tag": "Nature",
+          "status": "Open",
+          "notes": "e.g., Butterfly World (Coconut Creek) or Fairchild Wings of the Tropics",
+          "places": [
+            {
+              "name": "Butterfly World",
+              "address": "3600 W Sample Rd, Coconut Creek, FL 33073",
+              "hours": "Mon\u2013Sat 9 AM\u20135 PM, Sun 11 AM\u20135 PM",
+              "phone": "954-977-4434",
+              "website": "https://www.butterflyworld.com/",
+              "lat": 26.2686518,
+              "lng": -80.1715896,
+              "photo": "asset:butterflyworld.jpg"
+            }
+          ]
+        },
+        {
+          "id": "well-017",
+          "title": "Rainbow Mushroom",
+          "addedBy": "Estefany",
+          "tag": "Art / Experience",
+          "status": "Open",
+          "notes": "Added from Estefany's Well list"
+        },
+        {
+          "id": "well-018",
+          "title": "Farina Breakfast",
+          "addedBy": "Estefany",
+          "tag": "Food",
+          "status": "Open",
+          "notes": "Breakfast spot (also fits Restaurants if you want to cross-list)",
+          "farina": {
+            "match": "needs-branch-confirmation",
+            "candidates": [
+              {
+                "name": "Farina E Cuore",
+                "address": "7702 N Kendall Dr, Miami, FL 33156",
+                "phone": "(786) 657-5260",
+                "note": "Grubhub lists Breakfast, Italian",
+                "lat": 25.6879565,
+                "lng": -80.3198098
+              },
+              {
+                "name": "Farina",
+                "address": "7901 NW 36th St, Ste 108, Doral, FL 33166",
+                "note": "Italian restaurant; phone not verified",
+                "lat": 25.809412,
+                "lng": -80.325444
+              }
+            ]
+          }
+        },
+        {
+          "id": "well-019",
+          "title": "Rickenbacker",
+          "addedBy": "Estefany",
+          "tag": "Outdoors / Water",
+          "status": "Open",
+          "notes": "Rickenbacker Causeway / Key Biscayne drive, sunset, or beach",
+          "places": [
+            {
+              "name": "Rickenbacker Causeway",
+              "lat": 25.7463985,
+              "lng": -80.1844218,
+              "photo": "asset:rickenbacker.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restaurants",
+      "name": "Restaurants",
+      "description": "Places to eat, date-night spots, cafes, and bars to try or revisit.",
+      "items": [
+        {
+          "id": "rest-001",
+          "title": "Farina Breakfast",
+          "addedBy": "Estefany",
+          "tag": "Breakfast",
+          "status": "Open",
+          "crossListedFrom": "the-well",
+          "notes": "Breakfast spot from Estefany's list \u2014 drop any neighborhood or other spots to add.",
+          "farina": {
+            "match": "needs-branch-confirmation",
+            "candidates": [
+              {
+                "name": "Farina E Cuore",
+                "address": "7702 N Kendall Dr, Miami, FL 33156",
+                "phone": "(786) 657-5260",
+                "note": "Grubhub lists Breakfast, Italian",
+                "lat": 25.6879565,
+                "lng": -80.3198098
+              },
+              {
+                "name": "Farina",
+                "address": "7901 NW 36th St, Ste 108, Doral, FL 33166",
+                "note": "Italian restaurant; phone not verified",
+                "lat": 25.809412,
+                "lng": -80.325444
+              }
+            ]
+          }
+        },
+        {
+          "id": "rest-002",
+          "title": "Thai",
+          "addedBy": "Estefany",
+          "tag": "Cuisine",
+          "status": "Open",
+          "notes": "Thai spot in Miami \u2014 ready to pull top local picks with hours and booking links anytime."
+        },
+        {
+          "id": "rest-003",
+          "title": "Brazilian",
+          "addedBy": "Estefany",
+          "tag": "Cuisine",
+          "status": "Open",
+          "notes": "Brazilian spot / steakhouse or cafe in Miami \u2014 ready to pull top local picks anytime."
+        },
+        {
+          "id": "rest-004",
+          "title": "Pho",
+          "addedBy": "Estefany",
+          "tag": "Vietnamese",
+          "status": "Open",
+          "notes": "Pho / Vietnamese spot in Miami \u2014 ready to pull top local picks anytime."
+        }
+      ]
+    },
+    {
+      "id": "destinations",
+      "name": "Destinations",
+      "description": "Trips, weekend getaways, cities, and places to visit together.",
+      "items": [
+        {
+          "id": "dest-001",
+          "title": "Paris",
+          "addedBy": "Eddie",
+          "tag": "International",
+          "status": "Open",
+          "notes": "Nonstop from MIA (~8.5\u20139 hrs); best spring (Apr\u2013Jun) or early fall (Sep\u2013Oct). Ready to pull flights & boutique hotels when you pick dates.",
+          "enrichment": {
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "pin": "Paris",
+            "travel": "Flight ~8.5\u20139 hrs nonstop from MIA",
+            "season": "Best Apr\u2013Jun or Sep\u2013Oct"
+          }
+        },
+        {
+          "id": "dest-002",
+          "title": "Costa Rica",
+          "addedBy": "Eddie",
+          "tag": "International / Nature",
+          "status": "Open",
+          "notes": "Nonstop from MIA/FLL to SJO or LIR (~3 hrs); dry season runs Dec\u2013Apr (Guanacaste, Arenal, Nosara, Santa Teresa).",
+          "enrichment": {
+            "lat": 9.9281,
+            "lng": -84.0907,
+            "pin": "Costa Rica",
+            "travel": "Flight ~3 hrs nonstop from MIA/FLL",
+            "season": "Dry season Dec\u2013Apr"
+          }
+        },
+        {
+          "id": "dest-003",
+          "title": "Puerto Rico",
+          "addedBy": "Eddie",
+          "tag": "Island / No Passport",
+          "status": "Open",
+          "notes": "Nonstop from MIA/FLL to SJU (~2.5 hrs); easy long weekend \u2014 Old San Juan, Condado, Rincon, or Vieques.",
+          "enrichment": {
+            "lat": 18.4655,
+            "lng": -66.1057,
+            "pin": "Puerto Rico \u00b7 San Juan",
+            "travel": "Flight ~2.5 hrs nonstop from MIA/FLL"
+          }
+        },
+        {
+          "id": "dest-004",
+          "title": "Virginia",
+          "addedBy": "Eddie",
+          "tag": "Domestic",
+          "status": "Open",
+          "notes": "Nonstop from MIA/FLL to DCA/IAD/RIC (~2.5 hrs); Blue Ridge Mountains, Shenandoah, Charlottesville wine country, or coastal VA.",
+          "enrichment": {
+            "lat": 38.0293,
+            "lng": -78.4767,
+            "pin": "Virginia \u00b7 Shenandoah",
+            "travel": "Flight ~2.5 hrs nonstop from MIA/FLL"
+          }
+        },
+        {
+          "id": "dest-005",
+          "title": "Staycation \u2014 Beach Resorts",
+          "addedBy": "Eddie",
+          "tag": "Local / Staycation",
+          "status": "Open",
+          "notes": "Zero-flight reset: Miami Beach, Key Biscayne, Sunny Isles, Fort Lauderdale, or Palm Beach resorts. Say a weekend and budget to pull live rates.",
+          "enrichment": {
+            "lat": 25.7907,
+            "lng": -80.13,
+            "pin": "Staycation \u00b7 Miami Beach",
+            "travel": "Local \u00b7 no flight"
+          }
+        },
+        {
+          "id": "dest-006",
+          "title": "Bahamas",
+          "addedBy": "Estefany",
+          "tag": "Island / Quick Flight",
+          "status": "Open",
+          "crossListedFrom": "the-well",
+          "notes": "Quick 55-min flight from MIA/FLL to Nassau, Bimini, or Exuma \u2014 easy weekend island reset.",
+          "enrichment": {
+            "lat": 25.0343,
+            "lng": -77.3963,
+            "pin": "Bahamas \u00b7 Nassau",
+            "travel": "Flight ~55 min from MIA/FLL"
+          }
+        },
+        {
+          "id": "dest-007",
+          "title": "Florida Keys",
+          "addedBy": "Estefany",
+          "tag": "Road Trip",
+          "status": "Open",
+          "crossListedFrom": "the-well",
+          "notes": "1.5\u20133.5 hr drive south from Miami (Key Largo, Islamorada, Marathon, or Key West).",
+          "enrichment": {
+            "lat": 24.9243,
+            "lng": -80.6278,
+            "pin": "Florida Keys \u00b7 Islamorada",
+            "travel": "Drive ~1.5\u20133.5 hrs south"
+          }
+        },
+        {
+          "id": "dest-008",
+          "title": "Florida Springs",
+          "addedBy": "Estefany",
+          "tag": "Nature / Road Trip",
+          "status": "Open",
+          "crossListedFrom": "the-well",
+          "notes": "Central/North FL crystal-clear 72\u00b0F springs (Weeki Wachee, Ginnie, Ichetucknee, Devil's Den, or Silver Springs).",
+          "enrichment": {
+            "lat": 29.9841,
+            "lng": -82.7618,
+            "pin": "Florida Springs \u00b7 Ichetucknee",
+            "travel": "Drive to North FL springs"
+          }
+        },
+        {
+          "id": "dest-009",
+          "title": "Unique Airbnbs",
+          "addedBy": "Estefany",
+          "tag": "Staycation / Getaway",
+          "status": "Open",
+          "crossListedFrom": "the-well",
+          "notes": "Design-forward weekend stays or unique retreats in South Florida or a short drive away.",
+          "enrichment": {
+            "lat": 25.7617,
+            "lng": -80.1918,
+            "pin": "Unique Airbnbs \u00b7 South FL",
+            "travel": "South Florida stay"
+          }
+        }
+      ]
+    }
+  ],
+  "enrichmentNote": "Cards carry on-face actions (links, tel, copy chips), maps, photos, and session-only quick notes. Notes typed on the page are not saved; chat saves permanently.",
+  "groceryList": []
+}

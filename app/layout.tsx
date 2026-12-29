@@ -28,12 +28,12 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "the_list",
+  title: "the_list_e2",
   description: "A shared list for Eddie and Estefany.",
-  applicationName: "the_list",
+  applicationName: "the_list_e2",
   appleWebApp: {
     capable: true,
-    title: "the_list",
+    title: "the_list_e2",
     statusBarStyle: "default",
   },
 };
