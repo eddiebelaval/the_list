@@ -1788,23 +1788,27 @@ function FactRow({ facts }: { facts: FactChip[] }) {
   const theme = useGrokTheme();
   if (facts.length === 0) return null;
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 6px" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 6px", overflowWrap: "normal", wordBreak: "normal" }}>
       {facts.map((f) => (
         <span
           key={f.label + f.value}
           style={{
             display: "inline-flex",
+            flexWrap: "wrap",
             gap: 5,
+            maxWidth: "100%",
             padding: "2px 8px",
             borderRadius: theme.radius.sm,
             background: theme.fill.secondary,
             fontSize: 11.5,
             lineHeight: 1.4,
             color: theme.text.secondary,
+            overflowWrap: "break-word",
+            wordBreak: "normal",
           }}
         >
-          <span style={{ fontWeight: theme.weight.semibold, color: theme.text.tertiary }}>{f.label}</span>
-          <span style={{ fontFamily: theme.font.mono, color: theme.text.primary }}>{f.value}</span>
+          <span style={{ fontWeight: theme.weight.semibold, color: theme.text.tertiary, flexShrink: 0 }}>{f.label}</span>
+          <span style={{ fontFamily: theme.font.mono, color: theme.text.primary, minWidth: 0 }}>{f.value}</span>
         </span>
       ))}
     </div>
@@ -1925,6 +1929,7 @@ function TaskCard({
   onCyclePriority,
   note,
   onNote,
+  leaving,
 }: {
   task: TaskItem;
   status: TaskStatus;
@@ -1937,6 +1942,7 @@ function TaskCard({
   onCyclePriority: (id: string) => void;
   note: string;
   onNote: (id: string, value: string) => void;
+  leaving?: boolean;
 }) {
   const theme = useGrokTheme();
   const viewportWidth = useViewport();
@@ -1965,6 +1971,7 @@ function TaskCard({
 
   return (
     <div
+      className={leaving ? "list-clear-out" : undefined}
       onClick={() => onToggle(task.id)}
       style={{
         boxSizing: "border-box",
@@ -2142,6 +2149,7 @@ function PersonColumn({
   onCyclePriority,
   notes,
   onNote,
+  leavingIds,
 }: {
   name: string;
   owner: Owner;
@@ -2158,6 +2166,7 @@ function PersonColumn({
   onCyclePriority: (id: string) => void;
   notes: Record<string, string>;
   onNote: (id: string, value: string) => void;
+  leavingIds: Record<string, boolean>;
 }) {
   const theme = useGrokTheme();
   const color = ownerColor(owner, theme);
@@ -2236,6 +2245,7 @@ function PersonColumn({
           onCyclePriority={onCyclePriority}
           note={notes[task.id] ?? ""}
           onNote={onNote}
+          leaving={Boolean(leavingIds[task.id])}
         />
       ))}
 
@@ -2265,6 +2275,7 @@ function PersonColumn({
               onCyclePriority={onCyclePriority}
               note={notes[task.id] ?? ""}
               onNote={onNote}
+              leaving={Boolean(leavingIds[task.id])}
             />
           ))}
         </div>
@@ -4361,13 +4372,13 @@ function GrocerySidebar({
   onAdd,
   onToggle,
   onRemove,
-  onClearDone,
+  leavingIds,
 }: {
   items: GroceryItem[];
   onAdd: (label: string, bucket: StoreBucket) => void;
   onToggle: (id: string) => void;
   onRemove: (id: string) => void;
-  onClearDone: () => void;
+  leavingIds?: Record<string, boolean>;
 }) {
   const theme = useGrokTheme();
   const [draft, setDraft] = useState<string>("");
@@ -4377,7 +4388,6 @@ function GrocerySidebar({
   const cGreen = theme.dataviz.categorical[1];
 
   const remaining = items.filter((i) => !i.done).length;
-  const doneCount = items.length - remaining;
 
   const submit = () => {
     const clean = draft.trim();
@@ -4558,6 +4568,7 @@ function GrocerySidebar({
                     {bucketItems.map((item) => (
                       <div
                         key={item.id}
+                        className={leavingIds?.[item.id] ? "list-clear-out" : undefined}
                         style={{
                           display: "flex",
                           alignItems: "flex-start",
@@ -4635,48 +4646,24 @@ function GrocerySidebar({
           })}
         </div>
 
-        {(remaining > 0 || doneCount > 0) && (
+        {remaining > 0 && (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, paddingTop: 6, borderTop: `1px solid ${theme.border.default}` }}>
-            {remaining > 0 ? (
-              <button
-                type="button"
-                onClick={copyUnchecked}
-                style={{
-                  appearance: "none",
-                  border: "none",
-                  background: "transparent",
-                  color: copied ? cGreen : theme.text.secondary,
-                  fontSize: 11.5,
-                  fontWeight: theme.weight.medium,
-                  cursor: "pointer",
-                  padding: 0,
-                }}
-              >
-                {copied ? "Copied ✓" : "Copy list"}
-              </button>
-            ) : (
-              <span />
-            )}
-            {doneCount > 0 && (
-              <button
-                type="button"
-                onClick={onClearDone}
-                style={{
-                  appearance: "none",
-                  border: "1px solid " + theme.border.strong,
-                  borderRadius: theme.radius.md,
-                  background: theme.bg.base,
-                  color: theme.text.primary,
-                  fontSize: 12.5,
-                  fontWeight: theme.weight.semibold,
-                  cursor: "pointer",
-                  padding: "8px 12px",
-                  minHeight: 40,
-                }}
-              >
-                Clear checked ({doneCount})
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={copyUnchecked}
+              style={{
+                appearance: "none",
+                border: "none",
+                background: "transparent",
+                color: copied ? cGreen : theme.text.secondary,
+                fontSize: 11.5,
+                fontWeight: theme.weight.medium,
+                cursor: "pointer",
+                padding: 0,
+              }}
+            >
+              {copied ? "Copied ✓" : "Copy list"}
+            </button>
           </div>
         )}
 
@@ -5248,14 +5235,14 @@ function applyBoard(board: BoardState) {
       title: event.allDay ? event.title : `${event.title}`,
     })),
     ...board.tasks
-      .filter((task) => task.dueDate)
+      .filter((task) => task.dueDate && task.status !== "Done")
       .map((task) => ({
         date: task.dueDate,
-        title: `${task.status === "Done" ? "Done" : "Due"} · ${task.title} (${task.owner})`,
+        title: `Due · ${task.title} (${task.owner})`,
       })),
   ];
   KEY_DEADLINE_ROWS = board.tasks
-    .filter((task) => task.dueDate)
+    .filter((task) => task.dueDate && task.status !== "Done")
     .slice()
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
     .map((task) => ({
@@ -5386,6 +5373,121 @@ function CalendarTools() {
   );
 }
 
+function UndoToast({
+  message,
+  onUndo,
+}: {
+  message: string;
+  onUndo: () => void;
+}) {
+  const theme = useGrokTheme();
+  return (
+    <div
+      role="status"
+      style={{
+        position: "fixed",
+        left: "50%",
+        bottom: 18,
+        transform: "translateX(-50%)",
+        zIndex: 80,
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        maxWidth: "min(420px, calc(100vw - 24px))",
+        padding: "10px 12px 10px 14px",
+        borderRadius: theme.radius.lg,
+        border: `1px solid ${theme.border.strong}`,
+        background: theme.kind === "dark" ? "#1c1c1c" : "#ffffff",
+        boxShadow: "0 10px 28px rgba(0,0,0,0.18)",
+        animation: "undo-toast-in 180ms ease",
+      }}
+    >
+      <span style={{ fontSize: 13, color: theme.text.primary, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{message}</span>
+      <button
+        type="button"
+        onClick={onUndo}
+        style={{
+          appearance: "none",
+          border: "none",
+          background: "transparent",
+          color: theme.dataviz.categorical[0],
+          fontSize: 13,
+          fontWeight: theme.weight.semibold,
+          cursor: "pointer",
+          padding: "4px 2px",
+          flexShrink: 0,
+        }}
+      >
+        Undo
+      </button>
+    </div>
+  );
+}
+
+function DoneArchive({
+  tasks,
+  open,
+  onToggle,
+  onRestore,
+  onClear,
+}: {
+  tasks: TaskItem[];
+  open: boolean;
+  onToggle: () => void;
+  onRestore: (id: string) => void;
+  onClear: () => void;
+}) {
+  const theme = useGrokTheme();
+  if (tasks.length === 0) return null;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        style={{
+          appearance: "none",
+          alignSelf: "flex-start",
+          minHeight: 32,
+          padding: "4px 10px",
+          borderRadius: theme.radius.full,
+          border: `1px solid ${theme.border.default}`,
+          background: "transparent",
+          color: theme.text.secondary,
+          fontSize: 12,
+          fontWeight: theme.weight.medium,
+          cursor: "pointer",
+        }}
+      >
+        Done ({tasks.length})
+      </button>
+      {open && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, padding: 10, borderRadius: theme.radius.lg, border: `1px solid ${theme.border.default}`, background: theme.bg.elevated }}>
+          {tasks.map((task) => (
+            <div key={task.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <span style={{ fontSize: 13, color: theme.text.secondary, textDecoration: "line-through", minWidth: 0, overflowWrap: "anywhere" }}>{task.title}</span>
+              <button
+                type="button"
+                onClick={() => onRestore(task.id)}
+                style={{ appearance: "none", border: `1px solid ${theme.border.default}`, background: theme.bg.base, color: theme.text.primary, borderRadius: theme.radius.md, padding: "4px 8px", fontSize: 12, cursor: "pointer", flexShrink: 0 }}
+              >
+                Restore
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={onClear}
+            style={{ appearance: "none", alignSelf: "flex-start", border: "none", background: "transparent", color: theme.text.tertiary, fontSize: 12, cursor: "pointer", padding: "4px 0" }}
+          >
+            Clear archived items
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function SavedListControls({
   doneCount,
   onClearTasks,
@@ -5432,10 +5534,16 @@ export default function App() {
   const [focusPlace, setFocusPlace] = useState<PlaceFocus | null>(null);
   const [heartbeatOpen, setHeartbeatOpen] = useState<boolean>(false);
   const [undoTick, setUndoTick] = useState(0);
+  const [leavingTasks, setLeavingTasks] = useState<Record<string, boolean>>({});
+  const [leavingStore, setLeavingStore] = useState<GroceryItem[]>([]);
+  const [toast, setToast] = useState<{ message: string; undo: () => void } | null>(null);
+  const [doneOpen, setDoneOpen] = useState(false);
   const [draftTitle, setDraftTitle] = useState("");
   const [draftOwner, setDraftOwner] = useState<Owner>("Eddie");
   const [spotTitle, setSpotTitle] = useState("");
   const saving = useRef(false);
+  const saveQueue = useRef(Promise.resolve());
+  const toastTimer = useRef(0);
   const noteTimers = useRef<Record<string, number>>({});
   const viewportWidth = useViewport();
   const isMobile = viewportWidth < 700;
@@ -5482,27 +5590,34 @@ export default function App() {
   }
   const notes = savedList.notes;
   const checks = savedList.checks;
-  const groceryItems: GroceryItem[] = (board?.storeList ?? []).map((item: StoreItem) => ({
-    id: item.id,
-    label: item.name,
-    bucket: item.bucket,
-    done: item.checked,
-  }));
+  const groceryItems: GroceryItem[] = [
+    ...(board?.storeList ?? []).filter((item: StoreItem) => !item.checked).map((item: StoreItem) => ({
+      id: item.id,
+      label: item.name,
+      bucket: item.bucket,
+      done: false,
+    })),
+    ...leavingStore.filter((item) => !(board?.storeList ?? []).some((entry) => entry.id === item.id)),
+  ];
 
-  const run = async (work: () => Promise<void>) => {
-    saving.current = true;
-    UPDATED_AT = "Saving";
-    try {
-      await work();
-      await refresh();
-      setSaveError("");
-    } catch (error) {
-      setSaveError(error instanceof Error ? error.message : "Save failed.");
-      await refresh().catch(() => undefined);
-    } finally {
-      saving.current = false;
-      UPDATED_AT = "Synced";
-    }
+  const run = (work: () => Promise<void>) => {
+    const job = saveQueue.current.then(async () => {
+      saving.current = true;
+      UPDATED_AT = "Saving";
+      try {
+        await work();
+        await refresh();
+        setSaveError("");
+      } catch (error) {
+        setSaveError(error instanceof Error ? error.message : "Save failed.");
+        await refresh().catch(() => undefined);
+      } finally {
+        saving.current = false;
+        UPDATED_AT = "Synced";
+      }
+    });
+    saveQueue.current = job.then(() => undefined, () => undefined);
+    return job;
   };
 
   const patchTask = (id: string, patch: Record<string, unknown>) => run(async () => {
@@ -5514,22 +5629,28 @@ export default function App() {
       await api("/api/store-list", { method: "POST", body: JSON.stringify({ name: label, bucket }) });
     });
   };
+  const showToast = (message: string, undo: () => void) => {
+    window.clearTimeout(toastTimer.current);
+    setToast({ message, undo });
+    toastTimer.current = window.setTimeout(() => setToast(null), 5000);
+  };
   const toggleGroceryItem = (id: string) => {
     const item = groceryItems.find((entry) => entry.id === id);
-    if (!item) return;
-    setBoard((prev) => prev ? { ...prev, storeList: prev.storeList.map((entry) => entry.id === id ? { ...entry, checked: !entry.checked } : entry) } : prev);
-    void run(async () => {
-      await api(`/api/store-list/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ checked: !item.done }) });
+    if (!item || item.done || leavingStore.some((entry) => entry.id === id)) return;
+    const leaving = { ...item, done: true };
+    setLeavingStore((prev) => [...prev.filter((entry) => entry.id !== id), leaving]);
+    setBoard((prev) => prev ? { ...prev, storeList: prev.storeList.filter((entry) => entry.id !== id) } : prev);
+    showToast(`Completed "${item.label}"`, () => {
+      window.clearTimeout(toastTimer.current);
+      setLeavingStore((prev) => prev.filter((entry) => entry.id !== id));
+      setToast(null);
+      void run(async () => {
+        await api("/api/store-list/clear-checked", { method: "POST", body: JSON.stringify({ restore: [id] }) });
+      });
     });
-  };
-  const clearDoneGrocery = () => {
-    const ids = groceryItems.filter((item) => item.done).map((item) => item.id);
-    if (ids.length === 0) return;
+    window.setTimeout(() => setLeavingStore((prev) => prev.filter((entry) => entry.id !== id)), 400);
     void run(async () => {
-      const response = await api("/api/store-list/clear-checked", { method: "POST", body: JSON.stringify({}) });
-      const body = await response.json() as { cleared?: string[] };
-      undoState = { tasks: [], groceries: body.cleared ?? ids, steps: [] };
-      setUndoTick((value) => value + 1);
+      await api(`/api/store-list/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ checked: true }) });
     });
   };
   const removeGroceryItem = (id: string) => {
@@ -5605,6 +5726,32 @@ export default function App() {
   };
 
   const setStatus = (id: string, status: TaskStatus) => {
+    const current = board?.tasks.find((task) => task.id === id);
+    if (status === "Done" && current && current.status !== "Done") {
+      const previous = current.status;
+      const title = current.title;
+      setLeavingTasks((prev) => ({ ...prev, [id]: true }));
+      setBoard((prev) => prev ? { ...prev, tasks: prev.tasks.map((task) => task.id === id ? { ...task, status: "Done" } : task) } : prev);
+      if (focusTask === id) setFocusTask(null);
+      showToast(`Completed "${title}"`, () => {
+        setLeavingTasks((prev) => {
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        });
+        window.clearTimeout(toastTimer.current);
+        setToast(null);
+        setBoard((prev) => prev ? { ...prev, tasks: prev.tasks.map((task) => task.id === id ? { ...task, status: previous } : task) } : prev);
+        void patchTask(id, { status: previous });
+      });
+      window.setTimeout(() => setLeavingTasks((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      }), 400);
+      void patchTask(id, { status: "Done" });
+      return;
+    }
     setBoard((prev) => prev ? { ...prev, tasks: prev.tasks.map((task) => task.id === id ? { ...task, status } : task) } : prev);
     void patchTask(id, { status });
   };
@@ -5661,6 +5808,11 @@ export default function App() {
     }));
     undoState = { tasks: [], groceries: [], steps: keys.map(() => ({ id: prefix, kind: task ? "task" : "place" })) };
     setUndoTick((value) => value + 1);
+    showToast("Cleared checked steps", () => {
+      window.clearTimeout(toastTimer.current);
+      setToast(null);
+      undoClear();
+    });
   };
   const undoClear = () => {
     const undo = undoState;
@@ -5717,18 +5869,14 @@ export default function App() {
       }
       return true;
     });
-    return [...list].sort((a, b) => {
-      const aDone = a.status === "Done" ? 1 : 0;
-      const bDone = b.status === "Done" ? 1 : 0;
-      if (aDone !== bDone) return aDone - bDone;
-      return PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority];
-    });
+    return [...list].sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]);
   }, [ownerFilter, priorityFilter, query, board]);
 
-  const eddieFocus = filteredTasks.filter((task) => task.owner === "Eddie" && task.topFocus).slice(0, 5);
-  const eddieWeek = filteredTasks.filter((task) => (task.owner === "Eddie" || (task.owner === "Both" && ownerFilter !== "Estefany")) && !task.topFocus);
-  const estefanyFocus = filteredTasks.filter((task) => task.owner === "Estefany" && task.topFocus).slice(0, 5);
-  const estefanyQueued = filteredTasks.filter((task) => (task.owner === "Estefany" || (task.owner === "Both" && ownerFilter === "Estefany")) && !task.topFocus);
+  const activeTasks = filteredTasks.filter((task) => task.status !== "Done" || leavingTasks[task.id]);
+  const eddieFocus = activeTasks.filter((task) => task.owner === "Eddie" && task.topFocus).slice(0, 5);
+  const eddieWeek = activeTasks.filter((task) => (task.owner === "Eddie" || (task.owner === "Both" && ownerFilter !== "Estefany")) && !task.topFocus);
+  const estefanyFocus = activeTasks.filter((task) => task.owner === "Estefany" && task.topFocus).slice(0, 5);
+  const estefanyQueued = activeTasks.filter((task) => (task.owner === "Estefany" || (task.owner === "Both" && ownerFilter === "Estefany")) && !task.topFocus);
 
   const wellTags = useMemo(() => ["All", ...Array.from(new Set(THE_WELL.map((item) => item.tag))).sort()], [board]);
   const filteredWell = THE_WELL.filter((item) => (wellTag === "All" || item.tag === wellTag) && (!query || `${item.title} ${item.tag} ${item.notes} ${item.addedBy}`.toLowerCase().includes(query)));
@@ -5737,14 +5885,19 @@ export default function App() {
   const filteredDest = DESTINATIONS.filter((item) => (destTag === "All" || item.tag === destTag) && (!query || `${item.title} ${item.tag} ${item.notes} ${item.addedBy}`.toLowerCase().includes(query)));
   const showEddieCol = ownerFilter === "All" || ownerFilter === "Eddie";
   const showEstefanyCol = ownerFilter === "All" || ownerFilter === "Estefany";
-  const completedTasks = filteredTasks.filter((task) => task.status === "Done");
+  const completedTasks = filteredTasks.filter((task) => task.status === "Done" && !leavingTasks[task.id]);
   const clearCompletedTasks = () => {
     const ids = completedTasks.map((task) => task.id);
     if (ids.length === 0) return;
+    setDoneOpen(false);
+    showToast(`Cleared ${ids.length} done`, () => {
+      setToast(null);
+      void run(async () => {
+        await api("/api/tasks", { method: "PATCH", body: JSON.stringify({ restore: ids }) });
+      });
+    });
     void run(async () => {
       await api("/api/tasks", { method: "PATCH", body: JSON.stringify({ archive: ids }) });
-      undoState = { tasks: ids, groceries: [], steps: [] };
-      setUndoTick((value) => value + 1);
     });
   };
 
@@ -5843,12 +5996,12 @@ export default function App() {
               <SavedListControls doneCount={0} canUndo={undoState !== null} onUndo={undoClear} />
             )}
             {storeAsTab && activeTab === "Store" && (
-              <GrocerySidebar items={groceryItems} onAdd={addGroceryItem} onToggle={toggleGroceryItem} onRemove={removeGroceryItem} onClearDone={clearDoneGrocery} />
+              <GrocerySidebar items={groceryItems} onAdd={addGroceryItem} onToggle={toggleGroceryItem} onRemove={removeGroceryItem} leavingIds={Object.fromEntries(leavingStore.map((item) => [item.id, true]))} />
             )}
             {(activeTab === "Tasks" || (activeTab === "Store" && !storeAsTab)) && (
               <>
                 <JoinedTimeBlock />
-                <SavedListControls doneCount={completedTasks.length} onClearTasks={clearCompletedTasks} canUndo={undoState !== null} onUndo={undoClear} />
+                <DoneArchive tasks={completedTasks} open={doneOpen} onToggle={() => setDoneOpen((value) => !value)} onRestore={(id) => setStatus(id, "Open")} onClear={clearCompletedTasks} />
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   <input value={draftTitle} onChange={(event) => setDraftTitle(event.target.value)} placeholder="Add a task" style={{ flex: "1 1 180px", minHeight: 40, padding: "8px 10px", borderRadius: theme.radius.md, border: `1px solid ${theme.border.default}`, background: theme.bg.base, color: theme.text.primary }} />
                   <select value={draftOwner} onChange={(event) => setDraftOwner(event.target.value as Owner)} style={{ minHeight: 40, borderRadius: theme.radius.md, border: `1px solid ${theme.border.default}`, background: theme.bg.base, color: theme.text.primary }}>
@@ -5860,10 +6013,10 @@ export default function App() {
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: showEddieCol && showEstefanyCol && !isMobile ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)", gap: isMobile ? 12 : 20, width: "100%", minWidth: 0, alignItems: "start" }}>
                   {showEddieCol && (
-                    <PersonColumn name="Eddie" owner="Eddie" subtitle={`${eddieFocus.length} focus · ${eddieWeek.length} week`} focusItems={eddieFocus} secondaryHeading="This Week" secondaryItems={eddieWeek} statuses={statuses} priorities={priorities} expanded={expanded} onToggle={toggleCard} onToggleDone={toggleDone} onCycleStatus={cycleStatus} onCyclePriority={cyclePriority} notes={notes} onNote={setNote} />
+                    <PersonColumn name="Eddie" owner="Eddie" subtitle={`${eddieFocus.length} focus · ${eddieWeek.length} week`} focusItems={eddieFocus} secondaryHeading="This Week" secondaryItems={eddieWeek} statuses={statuses} priorities={priorities} expanded={expanded} onToggle={toggleCard} onToggleDone={toggleDone} onCycleStatus={cycleStatus} onCyclePriority={cyclePriority} notes={notes} onNote={setNote} leavingIds={leavingTasks} />
                   )}
                   {showEstefanyCol && (
-                    <PersonColumn name="Estefany" owner="Estefany" subtitle={`${estefanyFocus.length} focus · ${estefanyQueued.length} queued`} focusItems={estefanyFocus} secondaryHeading="This Week & Queued" secondaryItems={estefanyQueued} statuses={statuses} priorities={priorities} expanded={expanded} onToggle={toggleCard} onToggleDone={toggleDone} onCycleStatus={cycleStatus} onCyclePriority={cyclePriority} notes={notes} onNote={setNote} />
+                    <PersonColumn name="Estefany" owner="Estefany" subtitle={`${estefanyFocus.length} focus · ${estefanyQueued.length} queued`} focusItems={estefanyFocus} secondaryHeading="This Week & Queued" secondaryItems={estefanyQueued} statuses={statuses} priorities={priorities} expanded={expanded} onToggle={toggleCard} onToggleDone={toggleDone} onCycleStatus={cycleStatus} onCyclePriority={cyclePriority} notes={notes} onNote={setNote} leavingIds={leavingTasks} />
                   )}
                 </div>
               </>
@@ -5928,13 +6081,13 @@ export default function App() {
             )}
           </main>
           {(isDesktop || tabletLandscape) && (
-            <GrocerySidebar items={groceryItems} onAdd={addGroceryItem} onToggle={toggleGroceryItem} onRemove={removeGroceryItem} onClearDone={clearDoneGrocery} />
+            <GrocerySidebar items={groceryItems} onAdd={addGroceryItem} onToggle={toggleGroceryItem} onRemove={removeGroceryItem} leavingIds={Object.fromEntries(leavingStore.map((item) => [item.id, true]))} />
           )}
         </div>
         {tabletPortrait && activeTab !== "Store" && (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 16, width: "100%", minWidth: 0, alignItems: "start" }}>
             <HeartbeatPanel statuses={statuses} />
-            <GrocerySidebar items={groceryItems} onAdd={addGroceryItem} onToggle={toggleGroceryItem} onRemove={removeGroceryItem} onClearDone={clearDoneGrocery} />
+            <GrocerySidebar items={groceryItems} onAdd={addGroceryItem} onToggle={toggleGroceryItem} onRemove={removeGroceryItem} leavingIds={Object.fromEntries(leavingStore.map((item) => [item.id, true]))} />
           </div>
         )}
         <FooterBar />
@@ -5950,6 +6103,7 @@ export default function App() {
         {focusPlace && (
           <PlaceFocusModal place={focusPlace} onClose={closeFocus} note={notes[focusPlace.key] ?? ""} onNote={setNote} checks={checks} onToggleCheck={toggleCheck} clearedSteps={savedList.clearedSteps} onClearSteps={clearSteps} />
         )}
+        {toast && <UndoToast message={toast.message} onUndo={toast.undo} />}
       </div>
     </Page>
   );

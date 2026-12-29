@@ -487,7 +487,7 @@ export async function listStore(scope: BoardScope): Promise<StoreItem[]> {
   const rows = await sql<Parameters<typeof toStore>[0]>(
     `select id, name, bucket, checked, created_at, updated_at, created_by
        from store_items
-      where scope = $1 and archived_at is null
+      where scope = $1 and archived_at is null and checked = false
       order by bucket asc, name asc
       limit 500`,
     [scope],
@@ -532,7 +532,8 @@ export async function updateStoreItem(
   if (!(STORE_BUCKETS as readonly string[]).includes(bucket)) return null;
   const checked = patch.checked ?? current[0].checked;
   const rows = await sql<Parameters<typeof toStore>[0]>(
-    `update store_items set name = $3, bucket = $4, checked = $5, updated_at = now()
+    `update store_items set name = $3, bucket = $4, checked = $5, updated_at = now(),
+        archived_at = case when $5 then now() else archived_at end
       where scope = $1 and id = $2 and archived_at is null
       returning id, name, bucket, checked, created_at, updated_at, created_by`,
     [scope, id, name, bucket, checked],
@@ -564,7 +565,7 @@ export async function restoreStoreItems(scope: BoardScope, ids: string[]): Promi
   await readyScope(scope);
   if (ids.length === 0 || ids.length > 200) return 0;
   const rows = await sql<{ id: string }>(
-    `update store_items set archived_at = null, updated_at = now()
+    `update store_items set archived_at = null, checked = false, updated_at = now()
       where scope = $1 and id = any($2::text[])
       returning id`,
     [scope, ids],
